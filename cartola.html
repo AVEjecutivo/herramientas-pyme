@@ -23,7 +23,7 @@
   <a class="wm" href="../" aria-label="AVE, ir a la portada">AVE<span>.</span></a>
   <nav aria-label="Herramientas"><a href="./">Herramientas</a><a href="panorama.html">Panorama</a><a href="guia-ia.html" class="op">Guía de IA</a></nav>
   <a id="mis-docs" href="panorama.html" title="Sus documentos están cargados en esta pestaña. Ver el panorama." hidden></a>
-  <a class="btn" href="../" data-agenda>Agendar diagnóstico</a>
+  <a class="btn" href="mailto:contacto@miavejecutivo.com?subject=15%20minutos%20con%20AVE" data-agenda>Conversemos 15 min</a>
 </div></div>
 <main class="wrap" id="contenido">
 <style>.cifra .v .pal{font-family:var(--texto);font-variant-numeric:normal;letter-spacing:0}</style>
@@ -77,6 +77,30 @@ function revisarSaldos(ms) {
   return errores;
 }
 
+/**
+ * Saltos de saldo entre archivos que se tomaron como la misma cuenta: el saldo con que
+ * empieza un archivo (su primer saldo, deshaciendo ese movimiento) debe ser el saldo con que
+ * terminó el anterior. Si no, falta un período o no son la misma cuenta. Cada archivo se mide
+ * en su propio sentido (hay bancos que exportan del más reciente al más antiguo).
+ */
+function saltosEntreArchivos(movs, cuentas) {
+  const saltos = [];
+  for (const c of cuentas) {
+    if (c.archivos.length < 2) continue;
+    const tramos = c.archivos.map(a => {
+      const ms = movs.filter(m => (m.archivo || "") === a && m.fecha && m.saldo !== "" && m.saldo != null);
+      const asc = ms[0].fecha <= ms.at(-1).fecha ? ms : [...ms].reverse();
+      const p = asc[0], u = asc.at(-1);
+      return { archivo: a, desde: p.fecha, hasta: u.fecha, inicial: Number(p.saldo) - p.abono + p.cargo, final: Number(u.saldo) };
+    }).sort((x, y) => x.desde.localeCompare(y.desde));
+    for (let i = 1; i < tramos.length; i++) {
+      const antes = tramos[i - 1], despues = tramos[i];
+      if (Math.abs(despues.inicial - antes.final) > 1) saltos.push({ antes, despues });
+    }
+  }
+  return saltos;
+}
+
 function calcular(d) {
   if (!d || !d.tiene.cartola) {
     $("#resultado").hidden = true;
@@ -89,10 +113,15 @@ function calcular(d) {
   const bancos = [...new Set(movs.map(m => m.banco).filter(Boolean))];
   const cuentas = cuentasDeCartola(movs), saldo = cuentas.length ? cuentas.reduce((t, c) => t + c.saldo, 0) : null;
   const err = revisarSaldos(movs), tieneSaldo = movs.some(m => m.saldo !== "" && m.saldo != null);
+  const saltos = tieneSaldo ? saltosEntreArchivos(movs, cuentas) : [];
+  // Con varios archivos, la tabla va en orden de fechas (sin esto quedaba en el orden en que se subieron).
+  const variosArchivos = new Set(movs.map(m => m.archivo || "")).size > 1;
+  const tabla = variosArchivos ? [...movs].sort((a, b) => (a.fecha || "").localeCompare(b.fecha || "")) : movs;
   rotuloEjemplo($("#rotulo"), d.ejemplo);
 
   const cuadra = !tieneSaldo ? "La cartola no trae saldo, así que no se pudo verificar."
-    : err ? `En <b class="mal">${plural(err, "movimiento", "movimientos")}</b> el saldo no cuadra con el anterior.` : "El saldo cuadra.";
+    : err ? `En <b class="mal">${plural(err, "movimiento", "movimientos")}</b> el saldo no cuadra con el anterior.`
+    : saltos.length ? `El saldo cuadra dentro de cada archivo, pero <b class="mal">entre ${saltos.length === 1 ? "dos archivos" : "archivos"} salta</b>: puede faltar un período.` : "El saldo cuadra.";
   titular($("#titular"),
     `<b>${plural(movs.length, "movimiento", "movimientos")}</b>${bancos.length ? ` de ${esc(bancos.join(", "))}` : ""}, ${periodo(movs.map(m => m.fecha))}. ${cuadra}`,
     "Es la misma cartola, ya en una tabla estándar que se abre bien en Excel.");
@@ -106,12 +135,13 @@ function calcular(d) {
   ]);
   $("#cuadre").innerHTML = !tieneSaldo ? ""
     : err ? `<div class="aviso alerta">En ${plural(err, "movimiento", "movimientos")} el saldo no cuadra con el anterior. Puede deberse al orden de la cartola o a movimientos faltantes: conviene revisarlo.</div>`
+    : saltos.length ? `<div class="aviso alerta">El saldo cuadra dentro de cada archivo, pero no de un archivo al siguiente. ${saltos.map(s => `${esc(s.antes.archivo)} termina el ${fmtFecha(s.antes.hasta)} con ${fmtCLP(s.antes.final)}, y ${esc(s.despues.archivo)} empieza el ${fmtFecha(s.despues.desde)} desde ${fmtCLP(s.despues.inicial)}: una diferencia de ${fmtCLP(s.despues.inicial - s.antes.final)}.`).join(" ")} Puede faltar la cartola de los meses intermedios, o ser cuentas distintas.</div>`
     : `<div class="aviso ok">El saldo cuadra movimiento a movimiento.</div>`;
   if (cuentas.length > 1) $("#cuadre").insertAdjacentHTML("beforeend", `<p class="nota"><b>Saldo final por cuenta.</b> ${esc(notaCuentas(cuentas).replace(/^Suma de \d+ cuentas: /, ""))}. Las cuentas se deducen de los períodos de cada archivo: si dos archivos no se traslapan, se toman como la misma cuenta.</p>`);
-  mostrarTabla($("#tabla"), movs, COLUMNAS_CARTOLA, { numericas: ["cargo", "abono", "saldo"], titulo: "Movimientos de la cartola" });
-  botonesDescarga($("#descargas"), () => ({ hojas: [{ nombre: "Movimientos", filas: movs, columnas: COLUMNAS_CARTOLA }] }), "cartola-ave");
+  mostrarTabla($("#tabla"), tabla, COLUMNAS_CARTOLA, { numericas: ["cargo", "abono", "saldo"], titulo: "Movimientos de la cartola" });
+  botonesDescarga($("#descargas"), () => ({ hojas: [{ nombre: "Movimientos", filas: tabla, columnas: COLUMNAS_CARTOLA }] }), "cartola-ave");
   siguientes($("#siguientes"), ["cuadratura", "gastos", "flujo"]);
-  estado(est, `Listo: ${plural(movs.length, "movimiento", "movimientos")}.`, err ? "alerta" : "ok");
+  estado(est, `Listo: ${plural(movs.length, "movimiento", "movimientos")}.`, err || saltos.length ? "alerta" : "ok");
   $("#resultado").hidden = false;
   invitacion($("#invitacion"), "¿Y si la cartola llegara ordenada sola, todos los meses?");
 }

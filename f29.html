@@ -23,7 +23,7 @@
   <a class="wm" href="../" aria-label="AVE, ir a la portada">AVE<span>.</span></a>
   <nav aria-label="Herramientas"><a href="./">Herramientas</a><a href="panorama.html">Panorama</a><a href="guia-ia.html" class="op">Guía de IA</a></nav>
   <a id="mis-docs" href="panorama.html" title="Sus documentos están cargados en esta pestaña. Ver el panorama." hidden></a>
-  <a class="btn" href="../" data-agenda>Agendar diagnóstico</a>
+  <a class="btn" href="mailto:contacto@miavejecutivo.com?subject=15%20minutos%20con%20AVE" data-agenda>Conversemos 15 min</a>
 </div></div>
 <main class="wrap" id="contenido">
 <header class="cab">
@@ -77,7 +77,7 @@
 </style>
 
 <script type="module">
-import { $, estado, fmtCLP, nombreMes, plural, titular, cifras, rotuloEjemplo, mostrarTabla, botonesDescarga, siguientes, invitacion, num, activarMontos, ponerMonto } from "./lib/ui.js";
+import { $, estado, fmtCLP, fmtFecha, nombreMes, plural, titular, cifras, rotuloEjemplo, mostrarTabla, botonesDescarga, siguientes, invitacion, num, activarMontos, ponerMonto } from "./lib/ui.js";
 import { montarFuentes } from "./lib/fuentes.js";
 import { calcF29, porDefecto } from "./lib/respuestas.js";
 import { guardarAjustes } from "./lib/sesion.js";
@@ -144,8 +144,10 @@ function calcular() {
   cifras($("#cifras"), tarjetas);
 
   const baseTxt = res.basePPMTipo === "cobrado" ? "lo que cobró en el mes (según su cartola), sin IVA" : "lo que facturó en el mes, sin IVA";
-  const avisoBase = res.basePPMDebeSer === "percibido" && res.basePPMTipo === "facturado"
-    ? ` <b>En su régimen el PPM se calcula sobre lo cobrado, no sobre lo facturado</b>: sin la cartola solo sabemos lo facturado. Súbala y el cálculo se ajusta solo.` : "";
+  const avisoBase = res.basePPMDebeSer !== "percibido" || res.basePPMTipo !== "facturado" ? ""
+    : res.cartolaNoCubre
+      ? ` <b>En su régimen el PPM se calcula sobre lo cobrado, no sobre lo facturado</b>, pero su cartola (del ${fmtFecha(res.cartolaNoCubre.desde)} al ${fmtFecha(res.cartolaNoCubre.hasta)}) no llega a ${mes}: no sabemos qué cobró ese mes. Suba la cartola de ${mes} y el cálculo se ajusta solo.`
+      : ` <b>En su régimen el PPM se calcula sobre lo cobrado, no sobre lo facturado</b>: sin la cartola solo sabemos lo facturado. Súbala y el cálculo se ajusta solo.`;
   $("#explica").innerHTML =
     `<p><b>IVA:</b> el IVA de sus ventas (${fmtCLP(res.iva_debito)}) menos el de sus compras (${fmtCLP(res.iva_credito)})${res.remanente_anterior ? ` y el remanente del mes anterior (${fmtCLP(res.remanente_anterior)})` : ""}. Si da negativo, no se paga: queda a favor para el mes siguiente.</p>` +
     `<p><b>PPM:</b> no es IVA. Es un anticipo mensual del impuesto a la renta del año, que se paga en el mismo formulario. En el ${res.regimenNombre} se calcula sobre ${res.basePPMDebeSer === "percibido" ? "los ingresos cobrados" : "los ingresos facturados"} del mes; aquí, sobre ${baseTxt}: ${fmtCLP(res.basePPM)} × ${tasa}% = ${fmtCLP(res.ppm)}.${avisoBase}</p>`;

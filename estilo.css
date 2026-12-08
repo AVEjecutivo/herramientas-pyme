@@ -352,6 +352,22 @@ tr.media td{background:color-mix(in srgb,var(--alerta-sup) 50%,transparent)}
 @media (max-width:420px){.gradiente{grid-template-columns:1fr;gap:14px}}
 .inv-cta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .invitacion small{opacity:.75;font-size:.84rem;max-width:44ch}
+.invitacion .inv-pide{opacity:1;font-size:1.08rem;margin:0 0 16px;max-width:52ch}
+
+/* Páginas por problema (problema/<id>.html): el problema a la izquierda; qué pide y qué entrega, a la derecha. */
+.hero.problema h1{max-width:16ch;font-size:clamp(2rem,1.2rem + 3.4vw,3.4rem)}
+.hero-nota a{color:inherit}
+.pide-recibe{display:grid;gap:14px;align-self:start}
+.pide-recibe > div{border:1px solid var(--linea);border-radius:10px;padding:20px 22px;background:var(--sup);box-shadow:var(--sombra)}
+.pide-recibe h2{margin:0 0 .6em;font-size:1rem;font-weight:600;color:var(--tinta-2)}
+.pide-recibe ul{margin:0;padding:0;list-style:none;display:grid;gap:.6em}
+.pide-recibe li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:.97rem}
+.pide-recibe li .ic{color:var(--cobre);width:20px;height:20px;margin-top:2px}
+.mas-herr{margin:18px 0 0}.mas-herr a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.mas-herr .ic{width:18px;height:18px}
+.problemas-lista{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.problemas-lista a{display:inline-block;border:1px solid var(--linea);background:var(--sup);border-radius:99px;padding:7px 14px;font-size:.95rem;text-decoration:none;color:var(--tinta)}
+.problemas-lista a:hover{border-color:var(--cobre);color:var(--cobre)}
 
 /* Guía paso a paso */
 .pasos{counter-reset:paso;list-style:none;padding:0;margin:0}
