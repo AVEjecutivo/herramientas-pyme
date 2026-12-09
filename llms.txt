@@ -8,8 +8,8 @@
 - Claude Code: claude mcp add herramientas-pyme -- npx -y github:AVEjecutivo/herramientas-pyme
 
 ## Biblioteca
-- Módulo ES sin dependencias: https://miavejecutivo.com/herramientas/lib/ave-herramientas.js
-- Documentación: https://miavejecutivo.com/herramientas/agentes.html
+- Módulo ES sin dependencias: https://miavejecutivo.com/herramientas-pyme/lib/ave-herramientas.js
+- Documentación: https://miavejecutivo.com/herramientas-pyme/agentes.html
 - Funciona en navegador, Deno (import por URL) y Node 18+ (descargando el archivo).
 
 ## Funciones principales
@@ -32,21 +32,29 @@
 - CSV de salida con punto y coma y BOM UTF-8 (compatible con Excel en español).
 
 ## Páginas para personas
-- Índice: https://miavejecutivo.com/herramientas/
-- Panorama (las seis respuestas en una pantalla): https://miavejecutivo.com/herramientas/panorama.html
-- Flujo de caja: https://miavejecutivo.com/herramientas/flujo.html
-- Cobranza: https://miavejecutivo.com/herramientas/cobranza.html
-- Estimador F29: https://miavejecutivo.com/herramientas/f29.html
-- Clasificador de gastos: https://miavejecutivo.com/herramientas/gastos.html
-- Radiografía de ventas y compras: https://miavejecutivo.com/herramientas/radiografia.html
-- Presupuesto de 12 meses: https://miavejecutivo.com/herramientas/presupuesto.html
-- Extractor de facturas: https://miavejecutivo.com/herramientas/facturas.html
-- Cartolas: https://miavejecutivo.com/herramientas/cartola.html
-- Cuadratura banco–facturas: https://miavejecutivo.com/herramientas/cuadratura.html
-- Boletas de honorarios: https://miavejecutivo.com/herramientas/honorarios.html
-- Validador de RUT: https://miavejecutivo.com/herramientas/rut.html
-- Guía para preguntar a sus datos con Copilot o Gemini: https://miavejecutivo.com/herramientas/guia-ia.html
-- Cuánto le cuesta el desorden: https://miavejecutivo.com/herramientas/horas.html
+- Índice: https://miavejecutivo.com/herramientas-pyme/
+- Panorama (las seis respuestas en una pantalla): https://miavejecutivo.com/herramientas-pyme/panorama.html
+- Flujo de caja: https://miavejecutivo.com/herramientas-pyme/flujo.html
+- Cobranza: https://miavejecutivo.com/herramientas-pyme/cobranza.html
+- Estimador F29: https://miavejecutivo.com/herramientas-pyme/f29.html
+- Clasificador de gastos: https://miavejecutivo.com/herramientas-pyme/gastos.html
+- Radiografía de ventas y compras: https://miavejecutivo.com/herramientas-pyme/radiografia.html
+- Presupuesto de 12 meses: https://miavejecutivo.com/herramientas-pyme/presupuesto.html
+- Extractor de facturas: https://miavejecutivo.com/herramientas-pyme/facturas.html
+- Cartolas: https://miavejecutivo.com/herramientas-pyme/cartola.html
+- Cuadratura banco–facturas: https://miavejecutivo.com/herramientas-pyme/cuadratura.html
+- Boletas de honorarios: https://miavejecutivo.com/herramientas-pyme/honorarios.html
+- Validador de RUT: https://miavejecutivo.com/herramientas-pyme/rut.html
+- Guía para preguntar a sus datos con Copilot o Gemini: https://miavejecutivo.com/herramientas-pyme/guia-ia.html
+- Cuánto le cuesta el desorden: https://miavejecutivo.com/herramientas-pyme/horas.html
+
+## Páginas por problema (entrada desde un correo o un mensaje)
+- ¿Cuánta plata voy a tener en tres meses?: https://miavejecutivo.com/herramientas-pyme/problema/caja.html
+- ¿Quién me debe, y desde cuándo?: https://miavejecutivo.com/herramientas-pyme/problema/cobranza.html
+- ¿Cuánto voy a pagar en el F29 este mes?: https://miavejecutivo.com/herramientas-pyme/problema/f29.html
+- ¿En qué se nos va la plata?: https://miavejecutivo.com/herramientas-pyme/problema/gastos.html
+- ¿De cuántos clientes depende mi venta?: https://miavejecutivo.com/herramientas-pyme/problema/dependencia.html
+- ¿Cuánto puedo gastar el próximo año?: https://miavejecutivo.com/herramientas-pyme/problema/presupuesto.html
 
 ## Sobre AVE
 El programa de AVE dura 12 meses: los primeros meses AVE levanta y ordena la información de la empresa y genera los informes, capacitando al equipo en todo momento; luego se construye en conjunto, y al final el equipo construye sus propias mejoras de forma autónoma. Los cálculos se hacen con fórmulas en tablas; la IA se usa solo en la parte interpretativa. Contacto: contacto@miavejecutivo.com
